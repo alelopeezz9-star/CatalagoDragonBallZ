@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Personaje</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/gokuStyle.css">
+</head>
+
+<body class="bg-dark text-white"  id="contenedor">
+
+    <div id="appDetalle" class="container mt-5 text-center">
+        <div v-if="personaje">
+            <h1 class="display-2">{{ personaje.name }}</h1>
+            <img :src="personaje.image" class="my-4" style="width: 300px;">
+
+            <div class="bg-light text-dark p-4 rounded shadow">
+                <h3>Raza: {{ personaje.race }}</h3>
+                <p class="lead">Descripcion: {{ personaje.description }}</p>
+                <hr>
+                <h4>Poder Ki: {{ personaje.ki }}</h4>
+                <button class="btn btn-danger" onclick="window.location.href='index.html'">Cerrar Ventana</button>
+            </div>
+        </div>
+
+        <div v-else>
+            <h2>Buscando...</h2>
+        </div>
+    </div>
+
+    <script src="js/vue3.js"></script>
+    <script src="js/axios.min.js"></script>
+    <!--https://github.com/axios/axios-->
+    <script src="js/funciones.js"></script>
+</body>
+
+</html>
